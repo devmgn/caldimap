@@ -29,8 +29,9 @@ pnpm db:migrate                     # Run Drizzle migrations
 pnpm db:studio                      # Open Drizzle Studio
 pnpm doctor                         # React Doctor scan (security / perf / a11y / architecture)
 mise run skills:update              # Re-fetch the GitHub-sourced skills (skills-lock.json) into .claude/skills (review the diff, then commit)
-                                    # fallow / ultracite skills ship with their packages: pnpm links them as .claude/skills/pnpm-* (gitignored)
-                                    # on install, as approved under `permissions` in pnpm-workspace.yaml; never run `skills experimental_sync`
+                                    # fallow / ultracite skills ship with their packages: pnpm links them as .claude/skills/<skill> on install,
+                                    # as approved under `permissions` in pnpm-workspace.yaml, and lists them in the `# pnpm` block of
+                                    # .claude/skills/.gitignore (pnpm-managed; commit its changes); never run `skills experimental_sync`
 ```
 
 ## Lint / Format (Ultracite)
