@@ -1,5 +1,5 @@
 /** A sale period as `YYYY-MM-DD` dates. */
-export interface DateRange {
+interface DateRange {
   startDate: string;
   endDate: string;
 }
