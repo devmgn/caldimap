@@ -16,7 +16,7 @@
   - Ignore lists live in `tools/lint-ignore/` and are shared by `oxlint.config.ts` / `oxfmt.config.ts` (`fallow.toml` cannot import them, so sync manually)
 - **fallow** for dead code and import boundaries (`fallow.toml`)
 - **Vitest** (coverage reported, no threshold enforced)
-- **Storybook 10** with Vitest integration, a11y testing
+- **Storybook 11** with Vitest integration, a11y testing
 - **Lefthook** for git hooks (see `lefthook.yml`)
   - Skip with `git commit --no-verify` or `LEFTHOOK=0 git ...`
 
@@ -37,7 +37,7 @@ Topic-specific rules live in `.claude/rules/` (path-scoped ones load automatical
 | `app-router.md` | Convention files, data fetching |
 | `components.md` | Component conventions |
 | `testing.md` | Vitest setup |
-| `storybook.md` | Story patterns, Storybook MCP |
+| `storybook.md` | Story patterns, Storybook agent skills |
 | `ci.md` | GitHub Actions workflows |
 | `git-pr.md` | Branches, commits, PRs |
 
@@ -48,6 +48,7 @@ Prefer skill instructions over rules files when they conflict. Always consult th
 - **React/TSX components**: `modern-react-guidance`, `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`
 - **UI/UX review**: `web-design-guidelines`
 - **React diagnostics**: `react-doctor` (fix-it-now / pre-commit), `improve-react` (codebase-wide audit and plans)
+- **Storybook** (component lookup, stories, story tests, UI review): `component-docs`, `write-stories`, `test-stories`, `ui-review`
 
 ## MCP Tool Usage
 
@@ -56,7 +57,6 @@ Prefer skill instructions over rules files when they conflict. Always consult th
 | **Next.js official docs** | `next-devtools` (`nextjs_docs`, `nextjs_index`, `nextjs_call`) |
 | **Other libraries** (React, Zod, Tailwind, Drizzle, etc.) | `context7` (`resolve-library-id` → `query-docs`) |
 | **Vitest docs** | `WebFetch` → `https://vitest.dev/llms-full.txt` |
-| **Storybook UI dev** (stories, component docs) | `storybook-mcp` (see `.claude/rules/storybook.md` for full tool list) |
 
 <!-- BEGIN:nextjs-agent-rules -->
 

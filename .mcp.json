@@ -15,10 +15,6 @@
     "playwright": {
       "args": ["exec", "playwright-mcp"],
       "command": "pnpm"
-    },
-    "storybook-mcp": {
-      "type": "http",
-      "url": "http://localhost:6006/mcp"
     }
   }
 }
