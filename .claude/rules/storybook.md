@@ -9,7 +9,7 @@ paths:
 ## Stack
 
 - **Storybook 11** with `@storybook/nextjs-vite` framework
-- Addons: a11y, docs, vitest, MCP (`@storybook/addon-mcp`)
+- Addons: a11y, docs, vitest
 - a11y test mode: `"todo"` (shown in test UI only)
 - Autodocs enabled via tags: `["autodocs"]`
 
@@ -35,28 +35,15 @@ export const Default: Story = {};
 
 A story without a `play` function passes even if it renders the wrong data, so assert on the rendered result. Scope queries to the component (e.g. `within(canvas.getByRole("list", { name: "Stores" }))`) rather than the whole document.
 
-## MCP Integration
+## Agent Skills
 
-`@storybook/addon-mcp` serves the MCP endpoint at `http://localhost:6006/mcp`, registered as `storybook-mcp` in `.mcp.json`. Storybook 11 enables every supported tool automatically based on the project setup (there is no `toolsets` option); restrict tools in the agent's own permissions if needed.
+Agents work with Storybook through the official Storybook skills in `.claude/skills/` (`component-docs`, `write-stories`, `test-stories`, `ui-review`, `storybook-upgrade`), not through an MCP server.
 
-| Tool | Purpose |
-| --- | --- |
-| `stories-changed` | Stories affected by local file changes |
-| `stories-find-by-component` | Map component source files to the stories that render them |
-| `stories-preview` | Render story previews / return preview URLs |
-| `review-create` | Publish a curated review page |
-| `docs-list` | Component index and documentation entries |
-| `docs-show` | Component documentation with props and story samples |
-| `docs-show-story` | A single story with its documentation |
-| `test-run` | Run tests for the given stories, including a11y results (enabled by `@storybook/addon-vitest`) |
-
-The docs tools need a components manifest. `@storybook/nextjs-vite` emits one automatically, so the `features.componentsManifest` flag from the install docs is not required here.
-
-### Workflow
-
-1. **Never hallucinate component properties.** Resolve the component with `docs-list`, then verify every prop via `docs-show`. Never read props from source or type definitions.
-2. After changing anything that affects how the UI looks, surface it with `stories-preview`. A shared file has no stories of its own — preview the stories of the components that consume it.
-3. Validate with `test-run`. Typecheck and lint do not replace story tests.
+- The skill files are thin stubs: each one runs `storybook skills <id>`, which prints the instructions from the installed Storybook version
+- Story tests from the CLI: `pnpm exec storybook tools test run [files...]` or `--changed`
+- **Never hallucinate component properties.** Look them up with `/component-docs` instead of reading props from source or type definitions
+- The skills are installed by `mise run skills:update` (Claude Code only), like the other GitHub-sourced skills. `storybookjs/skills` `main` tracks the latest stable Storybook release
+- `storybook upgrade` also refreshes the skills. It installs every Storybook skill, including `storybook-init` / `storybook-setup`, and writes `.agents/skills/`. Afterwards, delete `.agents/` and the extra skills
 
 ## Key Points
 
