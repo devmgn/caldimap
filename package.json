@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.1",
-    "@next/env": "16.4.6",
+    "@next/env": "16.5.0",
     "@oxlint/plugins": "1.96.0",
     "@playwright/mcp": "0.0.86",
     "@storybook/addon-a11y": "11.0.1",
