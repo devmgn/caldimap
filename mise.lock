@@ -131,10 +131,10 @@ checksum = "sha256:3a86e25cddbf8d669289f91130c59ba6b0d4a0f4726a5a1d85f26ea508069
 url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip"
 
 [[tools."npm:skills"]]
-version = "1.10.0"
-aube = { path = ".mise/locks/npm-skills/1.10.0", digest = "sha256:e016e2b95e97cfa50cc4acb418faca71ccf8764fce60d6295541132208c73549" }
+version = "1.10.1"
+aube = { path = ".mise/locks/npm-skills/1.10.1", digest = "sha256:ba1c271c03579543a79a5f4fe306496018ea6b198ac9827d11584331f124c272" }
 backend = "npm:skills"
-specifiers = ["1.10.0"]
+specifiers = ["1.10.1"]
 
 [[tools.pnpm]]
 version = "12.26.0"
