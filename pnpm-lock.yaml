@@ -232,8 +232,8 @@ importers:
         specifier: 0.6.3
         version: 0.6.3
       '@next/env':
-        specifier: 16.5.1
-        version: 16.5.1
+        specifier: 16.5.2
+        version: 16.5.2
       '@oxlint/plugins':
         specifier: 1.96.0
         version: 1.96.0
@@ -11248,7 +11248,7 @@ snapshots:
 
   vite-plugin-storybook-nextjs@11.0.4(next@16.5.2(@babel/core@7.29.17(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(storybook@11.0.4(@types/react@19.3.4)(prettier@3.10.2)(react@19.3.1))(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:
-      '@next/env': 16.5.1
+      '@next/env': 16.5.2
       '@rollup/pluginutils': 5.6.0
       magic-string: 0.30.21
       module-alias: 2.3.5
