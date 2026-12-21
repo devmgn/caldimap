@@ -46,7 +46,7 @@
     "@electric-sql/pglite": "0.6.3",
     "@next/env": "16.5.3",
     "@oxlint/plugins": "1.98.0",
-    "@playwright/mcp": "0.0.87",
+    "@playwright/mcp": "0.0.88",
     "@storybook/addon-a11y": "11.0.7",
     "@storybook/addon-docs": "11.0.7",
     "@storybook/addon-vitest": "11.0.7",
