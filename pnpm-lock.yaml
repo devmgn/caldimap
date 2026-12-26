@@ -358,8 +358,8 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
       ultracite:
-        specifier: 8.3.2
-        version: 8.3.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))(prettier@3.10.3)
+        specifier: 8.4.1
+        version: 8.4.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))(prettier@3.10.3)
       vite:
         specifier: 8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
@@ -5886,15 +5886,15 @@ packages:
     resolution: {integrity: sha512-8iAasVS4wUx0gPLjH8Xtz2PeDzTSiy8QiLGu2DT3X5GU+egFEQhpnbtkehbAwjvDcxIERmCYcysiODFmE3Ud0Q==}
     engines: {node: '>=18'}
 
-  ultracite@8.3.2:
-    resolution: {integrity: sha512-EoCFjhVhsL+ZvfolH+4WaANWv3FKBdcCRsIBhQXdFYJgPXK5/VHrdon1ai0kFO9kqtbB0QB6SpqQUJo59xeZiw==}
+  ultracite@8.4.1:
+    resolution: {integrity: sha512-WpW3pildf7zbAgfwqealzbqLDgzLL0ihspFHfecqThqv50iahMJnBEvQ1TTnb8n1HJ+Cl5Q7u6qHZP9fMHj9Rw==}
     engines: {node: ^22.22.2 || >=24.15.0}
     hasBin: true
     peerDependencies:
-      '@biomejs/biome': ^2.6.7
+      '@biomejs/biome': ^2.6.11
       eslint: ^10.9.0
       oxfmt: '>=0.71.0 <1'
-      oxlint: ^1.95.0
+      oxlint: ^1.97.0
       prettier: ^3.5.3
       stylelint: ^18.0.0
     peerDependenciesMeta:
@@ -11279,7 +11279,7 @@ snapshots:
 
   uint8array-extras@1.6.0: {}
 
-  ultracite@8.3.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))(prettier@3.10.3):
+  ultracite@8.4.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.83.0)(oxlint@1.98.0(oxlint-tsgolint@7.0.2009))(prettier@3.10.3):
     dependencies:
       '@clack/prompts': 1.9.0
       cli-truncate: 6.2.1
