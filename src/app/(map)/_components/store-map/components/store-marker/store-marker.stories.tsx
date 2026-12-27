@@ -1,10 +1,10 @@
 import type { Store } from "../../../../../../types/stores-data";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { Map as LeafletMap } from "leaflet";
 import { withNuqsTestingAdapter } from "nuqs/adapters/testing";
 import { MapContainer } from "react-leaflet";
 import { expect, fireEvent, fn, waitFor } from "storybook/test";
 import { StoreMarker } from "./store-marker";
+import preview from "../../../../../../../.storybook/preview";
 import { useSelectedStore } from "../../../../_hooks/use-selected-store";
 import { SelectedStorePopup } from "../selected-store-popup";
 
@@ -53,7 +53,7 @@ function MarkerWithPopup({ store, color }: { store: Store; color: string }) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   component: StoreMarker,
   args: { store: STORE, color: "#dc2626" },
   decorators: [
@@ -64,11 +64,7 @@ const meta = {
     ),
   ],
   render: (args) => <MarkerWithPopup {...args} />,
-} satisfies Meta<typeof StoreMarker>;
-
-export default meta;
-
-type Story = StoryObj<typeof StoreMarker>;
+});
 
 function getElement(canvasElement: HTMLElement, selector: string) {
   const element = canvasElement.querySelector(selector);
@@ -93,7 +89,7 @@ async function clickAt(element: Element, offset?: { x: number; y: number }) {
   await fireEvent.click(element, coords);
 }
 
-export const ClickOpensPopup: Story = {
+export const ClickOpensPopup = meta.story({
   play: async ({ canvas, canvasElement }) => {
     await clickAt(getElement(canvasElement, "path.leaflet-interactive"));
 
@@ -104,9 +100,9 @@ export const ClickOpensPopup: Story = {
       ).toBeVisible();
     });
   },
-};
+});
 
-export const ClickStaysOffTheMap: Story = {
+export const ClickStaysOffTheMap = meta.story({
   play: async ({ canvasElement }) => {
     onMapPreclick.mockClear();
 
@@ -124,4 +120,4 @@ export const ClickStaysOffTheMap: Story = {
 
     await expect(onMapPreclick).toHaveBeenCalledOnce();
   },
-};
+});

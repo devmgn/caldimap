@@ -15,20 +15,19 @@ paths:
 
 ## Story Pattern
 
+Stories use CSF 4: `preview.meta()` and `meta.story()`, not `Meta` / `StoryObj` and a default export.
+
 ```typescript
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent } from "storybook/test";
 import { ComponentName } from "./component-name";
+import preview from "../../../.storybook/preview"; // relative to the story file
 
-const meta = {
+const meta = preview.meta({
   component: ComponentName,
   args: { onClick: fn() },
-} satisfies Meta<typeof ComponentName>;
+});
 
-export default meta; // default export allowed only in story files
-type Story = StoryObj<typeof ComponentName>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 ```
 
 ## Assertions
@@ -47,5 +46,6 @@ Agents work with Storybook through the official Storybook skills in `.claude/ski
 
 ## Key Points
 
-- Import types from `@storybook/nextjs-vite` (NOT `@storybook/react`)
+- Import `definePreview` from `@storybook/nextjs-vite` and `defineMain` from `@storybook/nextjs-vite/node` (NOT `@storybook/react`)
+- An addon that provides annotations (a11y, docs) goes in `addons` of both `main.ts` and `preview.tsx`
 - Import test utils from `storybook/test` (NOT `@storybook/testing-library`)

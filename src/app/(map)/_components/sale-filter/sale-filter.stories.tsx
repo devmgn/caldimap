@@ -1,8 +1,8 @@
 import type { PeriodFilter } from "../../_hooks/use-sale-filter";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent } from "storybook/test";
 import { SaleFilter } from "./sale-filter";
 import { formatUpdatedAt } from "./utils/format-updated-at";
+import preview from "../../../../../.storybook/preview";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -11,7 +11,7 @@ const FRESH_SCRAPE = new Date(Date.now() - HOUR_MS).toISOString();
 const OVERDUE_SCRAPE = new Date(Date.now() - 5 * 24 * HOUR_MS).toISOString();
 const STALE_NOTE = /情報が古い可能性があります/u;
 
-const meta = {
+const meta = preview.meta({
   component: SaleFilter,
   args: {
     saleTypes: ["お客様感謝セール", "オープンセール"],
@@ -23,13 +23,9 @@ const meta = {
     filteredCount: 519,
     updatedAt: FRESH_SCRAPE,
   },
-} satisfies Meta<typeof SaleFilter>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof SaleFilter>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ args, canvas }) => {
     await expect(canvas.getByText("519 / 519 店舗表示中")).toBeVisible();
     await expect(canvas.getByText(formatUpdatedAt(FRESH_SCRAPE))).toBeVisible();
@@ -49,9 +45,9 @@ export const Default: Story = {
 
     await expect(args.onPeriodChange).toHaveBeenCalledWith("active");
   },
-};
+});
 
-export const WithSelection: Story = {
+export const WithSelection = meta.story({
   args: {
     selectedSales: ["お客様感謝セール"],
     period: "active",
@@ -67,9 +63,9 @@ export const WithSelection: Story = {
     await expect(canvas.getByRole("radio", { name: "開催中" })).toBeChecked();
     await expect(canvas.getByText("32 / 519 店舗表示中")).toBeVisible();
   },
-};
+});
 
-export const NoSaleTypes: Story = {
+export const NoSaleTypes = meta.story({
   args: {
     saleTypes: [],
   },
@@ -80,18 +76,18 @@ export const NoSaleTypes: Story = {
     await expect(canvas.getByText("519 / 519 店舗表示中")).toBeVisible();
     await expect(canvas.getByText(formatUpdatedAt(FRESH_SCRAPE))).toBeVisible();
   },
-};
+});
 
-export const NoScrapeRecorded: Story = {
+export const NoScrapeRecorded = meta.story({
   args: {
     updatedAt: null,
   },
   play: async ({ canvas }) => {
     await expect(canvas.queryByText(/更新/u)).not.toBeInTheDocument();
   },
-};
+});
 
-export const OverdueScrape: Story = {
+export const OverdueScrape = meta.story({
   args: {
     updatedAt: OVERDUE_SCRAPE,
   },
@@ -101,4 +97,4 @@ export const OverdueScrape: Story = {
     ).toBeVisible();
     await expect(canvas.getByText(STALE_NOTE)).toBeVisible();
   },
-};
+});
