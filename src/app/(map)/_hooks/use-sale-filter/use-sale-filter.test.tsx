@@ -92,6 +92,7 @@ describe(useSaleFilter, () => {
     await waitFor(() => {
       expect(urlSales).toStrictEqual(["お客様感謝セール"]);
     });
+
     expect(result.current.filteredStores.map((s) => s.id)).toStrictEqual([
       "1",
       "2",
@@ -104,6 +105,7 @@ describe(useSaleFilter, () => {
     await waitFor(() => {
       expect(urlSales).toStrictEqual(["お客様感謝セール", null]);
     });
+
     expect(result.current.selectedSales).toStrictEqual([]);
     expect(result.current.filteredStores).toBe(STORES);
   });
@@ -235,6 +237,7 @@ describe(useSaleFilter, () => {
         });
 
         expect(revealed).toBeTruthy();
+
         await waitFor(() => {
           expect(queries).toStrictEqual([expectedQuery]);
         });
@@ -283,6 +286,7 @@ describe(useSaleFilter, () => {
       await waitFor(() => {
         expect(urlPeriods).toStrictEqual(["upcoming", null]);
       });
+
       expect(result.current.filteredStores).toBe(PERIOD_STORES);
     });
   });

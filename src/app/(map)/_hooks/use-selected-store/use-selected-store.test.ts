@@ -44,6 +44,7 @@ describe(useSelectedStore, () => {
     await waitFor(() => {
       expect(result.current.storeId).toBeNull();
     });
+
     expect(urlStores).toStrictEqual(["572", null]);
   });
 
