@@ -27,7 +27,7 @@
     "doctor": "react-doctor --no-telemetry"
   },
   "dependencies": {
-    "@base-ui/react": "1.9.0",
+    "@base-ui/react": "1.10.0",
     "@date-fns/tz": "1.5.0",
     "cheerio": "1.2.0",
     "date-fns": "4.4.0",
