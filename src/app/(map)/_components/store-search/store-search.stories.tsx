@@ -1,5 +1,4 @@
 import type { Store } from "../../../../types/stores-data";
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import {
   expect,
   fireEvent,
@@ -9,6 +8,7 @@ import {
   within,
 } from "storybook/test";
 import { StoreSearch } from "./store-search";
+import preview from "../../../../../.storybook/preview";
 
 function store(id: string, name: string, address: string): Store {
   return {
@@ -49,7 +49,7 @@ function highlightedOption() {
   return document.querySelector("[role='option'][data-highlighted]");
 }
 
-const meta = {
+const meta = preview.meta({
   component: StoreSearch,
   args: {
     stores: STORES,
@@ -62,20 +62,16 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof StoreSearch>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof StoreSearch>;
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     await expect(getInput(canvasElement)).toBeVisible();
     await expect(page.queryByRole("listbox")).not.toBeInTheDocument();
   },
-};
+});
 
-export const TypingListsMatches: Story = {
+export const TypingListsMatches = meta.story({
   play: async ({ canvasElement }) => {
     // Hiragana matches the katakana names
     await userEvent.type(getInput(canvasElement), "あとれ");
@@ -93,9 +89,9 @@ export const TypingListsMatches: Story = {
       await page.findByText(/2件の店舗が見つかりました/u)
     ).toBeInTheDocument();
   },
-};
+});
 
-export const KeyboardSelection: Story = {
+export const KeyboardSelection = meta.story({
   play: async ({ args, canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -115,9 +111,9 @@ export const KeyboardSelection: Story = {
     await expect(args.onSelect).toHaveBeenCalledWith(STORES[1]);
     await expect(input).toHaveValue("");
   },
-};
+});
 
-export const EnterTakesFirstResult: Story = {
+export const EnterTakesFirstResult = meta.story({
   play: async ({ args, canvasElement }) => {
     await userEvent.type(getInput(canvasElement), "アトレ");
     await page.findByRole("listbox", { name: RESULTS_LABEL });
@@ -125,9 +121,9 @@ export const EnterTakesFirstResult: Story = {
 
     await expect(args.onSelect).toHaveBeenCalledWith(STORES[0]);
   },
-};
+});
 
-export const SearchesOnlyConfirmedText: Story = {
+export const SearchesOnlyConfirmedText = meta.story({
   play: async ({ canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -148,9 +144,9 @@ export const SearchesOnlyConfirmedText: Story = {
       await expect(page.getAllByRole("option")).toHaveLength(2);
     });
   },
-};
+});
 
-export const IgnoresArrowsWhileComposing: Story = {
+export const IgnoresArrowsWhileComposing = meta.story({
   play: async ({ canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -164,9 +160,9 @@ export const IgnoresArrowsWhileComposing: Story = {
 
     await expect(highlightedOption()).toHaveTextContent("アトレ吉祥寺店");
   },
-};
+});
 
-export const HoldsBackComposingTextBaseUIPassesOn: Story = {
+export const HoldsBackComposingTextBaseUIPassesOn = meta.story({
   play: async ({ canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -187,9 +183,9 @@ export const HoldsBackComposingTextBaseUIPassesOn: Story = {
       await expect(page.getAllByRole("option")).toHaveLength(2);
     });
   },
-};
+});
 
-export const DragSelection: Story = {
+export const DragSelection = meta.story({
   play: async ({ args, canvasElement }) => {
     await userEvent.type(getInput(canvasElement), "アトレ");
     await waitFor(async () => {
@@ -208,9 +204,9 @@ export const DragSelection: Story = {
 
     await expect(args.onSelect).toHaveBeenCalledWith(STORES[0]);
   },
-};
+});
 
-export const EnterAfterClosingTakesFirstResult: Story = {
+export const EnterAfterClosingTakesFirstResult = meta.story({
   play: async ({ args, canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -228,9 +224,9 @@ export const EnterAfterClosingTakesFirstResult: Story = {
 
     await expect(args.onSelect).toHaveBeenCalledWith(STORES[0]);
   },
-};
+});
 
-export const SearchButtonTakesFirstResult: Story = {
+export const SearchButtonTakesFirstResult = meta.story({
   play: async ({ args, canvasElement }) => {
     // Find it while the list is closed: an open list hides the rest of the
     // page from assistive tech, though the button still takes a click
@@ -241,9 +237,9 @@ export const SearchButtonTakesFirstResult: Story = {
 
     await expect(args.onSelect).toHaveBeenCalledWith(STORES[0]);
   },
-};
+});
 
-export const EmptyInputStaysCollapsed: Story = {
+export const EmptyInputStaysCollapsed = meta.story({
   play: async ({ canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -254,9 +250,9 @@ export const EmptyInputStaysCollapsed: Story = {
     await expect(input).toHaveAttribute("aria-expanded", "false");
     await expect(page.queryByRole("listbox")).not.toBeInTheDocument();
   },
-};
+});
 
-export const PointerLeavingKeepsHighlight: Story = {
+export const PointerLeavingKeepsHighlight = meta.story({
   play: async ({ args, canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -285,18 +281,18 @@ export const PointerLeavingKeepsHighlight: Story = {
 
     await expect(args.onSelect).toHaveBeenCalledWith(STORES[1]);
   },
-};
+});
 
-export const ClickSelection: Story = {
+export const ClickSelection = meta.story({
   play: async ({ args, canvasElement }) => {
     await userEvent.type(getInput(canvasElement), "大宮");
     await userEvent.click(await page.findByRole("option", { name: /大宮店/u }));
 
     await expect(args.onSelect).toHaveBeenCalledWith(STORES[2]);
   },
-};
+});
 
-export const EscapeClears: Story = {
+export const EscapeClears = meta.story({
   play: async ({ args, canvasElement }) => {
     const input = getInput(canvasElement);
 
@@ -314,9 +310,9 @@ export const EscapeClears: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(args.onSelect).not.toHaveBeenCalled();
   },
-};
+});
 
-export const NoMatches: Story = {
+export const NoMatches = meta.story({
   play: async ({ args, canvasElement }) => {
     await userEvent.type(getInput(canvasElement), "札幌");
 
@@ -328,9 +324,9 @@ export const NoMatches: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(args.onSelect).not.toHaveBeenCalled();
   },
-};
+});
 
-export const OutsideClickCloses: Story = {
+export const OutsideClickCloses = meta.story({
   play: async ({ canvasElement }) => {
     await userEvent.type(getInput(canvasElement), "アトレ");
     await page.findByRole("listbox", { name: RESULTS_LABEL });
@@ -341,4 +337,4 @@ export const OutsideClickCloses: Story = {
       await expect(page.queryByRole("listbox")).not.toBeInTheDocument();
     });
   },
-};
+});
