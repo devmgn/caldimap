@@ -277,8 +277,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.4)
       '@upstash/context7-mcp':
-        specifier: 4.9.20
-        version: 4.9.20(supports-color@7.2.0)
+        specifier: 4.9.21
+        version: 4.9.21(supports-color@7.2.0)
       '@vitejs/plugin-react':
         specifier: 6.4.0
         version: 6.4.0(oxc-transform-react@0.164.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.18)(yaml@2.9.1))
@@ -3327,8 +3327,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@upstash/context7-mcp@4.9.20':
-    resolution: {integrity: sha512-8+3Nciy1kE/MP+YFNWea2ZFRmAICtg92EpwA5gfO30gjfsRfE+zd2kCP9qZ1qFnS7VZQ+//E3zLFd5YsIrW0bQ==}
+  '@upstash/context7-mcp@4.9.21':
+    resolution: {integrity: sha512-aACEv37KvfyrsTm6GqfFWG8FxpobCqv/bWpiXscLCIIUeRLEHlBMC5Ava2y66X8clUVFyRRsRgzFsmV3o4WQOA==}
     engines: {node: '>=20.18.1'}
     hasBin: true
 
@@ -8295,7 +8295,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@upstash/context7-mcp@4.9.20(supports-color@7.2.0)':
+  '@upstash/context7-mcp@4.9.21(supports-color@7.2.0)':
     dependencies:
       '@modelcontextprotocol/node': 2.1.2(@modelcontextprotocol/server@2.4.0)
       '@modelcontextprotocol/server': 2.4.0
